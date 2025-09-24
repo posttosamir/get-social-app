@@ -54,7 +54,7 @@ const Body = () => {
           <label className="floating-label">
             <input
               type="text"
-              placeholder="Password"
+              placeholder="Password   "
               className="input input-md"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
