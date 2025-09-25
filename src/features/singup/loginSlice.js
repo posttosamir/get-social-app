@@ -1,17 +1,37 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const initialState = {
+  data: null,
+  accessToken: null,
+};
+
 const loginSlice = createSlice({
   name: "login",
-  initialState: null,
+  initialState,
   reducers: {
     login: (state, action) => {
-      return action.payload;
+      state.data = action.payload.data;
+      state.accessToken = action.payload.accessToken;
+
+      ///-------------------
+      localStorage.setItem("accessToken", action.payload.accessToken);
+      localStorage.setItem("data", JSON.stringify(action.payload.data));
     },
     logout: (state) => {
-      return null;
+      localStorage.removeItem("accessToken");
+      return initialState;
+    },
+    userFromStorage: (state) => {
+      const user = localStorage.getItem("data");
+      const token = localStorage.getItem("accessToken");
+
+      if (token && user) {
+        state.accessToken = token;
+        state.data = JSON.parse(user);
+      }
     },
   },
 });
 
-export const { login, logout } = loginSlice.actions;
+export const { login, logout, userFromStorage } = loginSlice.actions;
 export default loginSlice.reducer;

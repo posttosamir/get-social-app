@@ -30,7 +30,13 @@ const Body = () => {
       const data = await res.json();
 
       console.log("data", data);
-      dispatch(login(data));
+      dispatch(
+        login({
+          data: data,
+          accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+        })
+      );
       navigate("/profile");
     } catch (error) {
       console.log(error);
@@ -54,7 +60,7 @@ const Body = () => {
           <label className="floating-label">
             <input
               type="text"
-              placeholder="Password   "
+              placeholder="Password"
               className="input input-md"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
