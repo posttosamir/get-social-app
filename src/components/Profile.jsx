@@ -1,20 +1,24 @@
 import React, { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import { userFromStorage } from "../features/singup/loginSlice";
 
 const Profile = () => {
   const navigate = useNavigate();
-  const User = useSelector((user) => user.login);
+  const dispatch = useDispatch();
+  const data = useSelector((user) => user.login);
+
+  console.log("data in profile", data);
 
   useEffect(() => {
-    if (!User) {
+    dispatch(userFromStorage());
+  }, []);
+
+  useEffect(() => {
+    if (data.data === null) {
       navigate("/");
     }
-  }, [User, navigate]); // Added dependencies here
-
-  if (!User) {
-    return <div>Redirecting...</div>; // loading state
-  }
+  }, [data]);
 
   return <div>Profile</div>;
 };
