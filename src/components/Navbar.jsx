@@ -1,11 +1,23 @@
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { logout } from "../features/singup/loginSlice";
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const User = useSelector((user) => user.login);
   console.log("User", User);
+
+  // const { data } = useSelector((state) => state.login);
+  // const datafromLocalStorage = localStorage.getItem("data");
+
+  // useEffect(() => {
+  //   if (!data && !datafromLocalStorage) {
+  //     navigate("/");
+  //   }
+  // }, [navigate, data]);
   return (
     <div className="navbar bg-base-200 shadow-sm">
       <div className="flex-1">

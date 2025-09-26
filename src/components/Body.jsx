@@ -70,7 +70,7 @@ const Body = () => {
           <p></p>
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={fetchUserAPI}>
-              Buy Now
+              Login
             </button>
           </div>
         </div>
